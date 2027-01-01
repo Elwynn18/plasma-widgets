@@ -24,10 +24,16 @@ PlasmoidItem {
     property double lastAttempt: 0
     property double now: Date.now()
 
+    readonly property double sessionDuration: 5 * 3600 * 1000
+    readonly property double weekDuration: 7 * 24 * 3600 * 1000
+
     readonly property var session: parseWindow(usage ? usage.five_hour : null)
     readonly property var weekly: parseWindow(usage ? usage.seven_day : null)
     readonly property real sessionPercent: effectivePercent(session)
     readonly property real weeklyPercent: effectivePercent(weekly)
+    // Share of each window already passed, 0 – 100 (-1 = unknown or no window in progress)
+    readonly property real sessionElapsed: elapsedPercent(session, sessionDuration)
+    readonly property real weeklyElapsed: elapsedPercent(weekly, weekDuration)
     readonly property var scopedLimits: parseScopedLimits(usage)
     readonly property var breakdown: usage && usage.seven_day_breakdown && usage.seven_day_breakdown.rows
                                      ? usage.seven_day_breakdown.rows : []
@@ -194,6 +200,17 @@ PlasmoidItem {
         return w.percent
     }
 
+    function elapsedPercent(w, duration) {
+        if (!w || !w.resetsAt) {
+            return -1
+        }
+        const remaining = w.resetsAt.getTime() - now
+        if (remaining <= 0) {
+            return -1
+        }
+        return Math.max(0, 100 * (1 - remaining / duration))
+    }
+
     function parseScopedLimits(u) {
         if (!u) {
             return []
@@ -201,12 +218,13 @@ PlasmoidItem {
         if (Array.isArray(u.limits)) {
             return u.limits
                 .filter(l => l.kind === "weekly_scoped" && l.scope && l.scope.model)
-                .map(l => ({ name: l.scope.model.display_name || l.scope.model.id || "?", percent: Number(l.percent ?? 0) }))
+                .map(l => ({ name: l.scope.model.display_name || l.scope.model.id || "?", percent: Number(l.percent ?? 0),
+                              resetsAt: parseDate(l.resets_at) }))
         }
         // Older response format
         const legacy = []
-        if (u.seven_day_opus) legacy.push({ name: "Opus", percent: Number(u.seven_day_opus.utilization ?? 0) })
-        if (u.seven_day_sonnet) legacy.push({ name: "Sonnet", percent: Number(u.seven_day_sonnet.utilization ?? 0) })
+        if (u.seven_day_opus) legacy.push(Object.assign({ name: "Opus" }, parseWindow(u.seven_day_opus)))
+        if (u.seven_day_sonnet) legacy.push(Object.assign({ name: "Sonnet" }, parseWindow(u.seven_day_sonnet)))
         return legacy
     }
 

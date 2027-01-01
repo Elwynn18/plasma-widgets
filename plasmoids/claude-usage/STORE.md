@@ -15,6 +15,7 @@ See how much of your Claude plan you have used, right in the Plasma panel: the 5
 
 Features
 - 4 panel designs, chosen with a live preview: Rings, Twin rings, Bars, Text
+- A tick on each bar shows how much of the time window has passed, to see if you are going too fast
 - Click for details: reset times, model-specific weekly limits, usage split by app
 - Colors: terracotta, theme accent, green or any custom color
 - Turns orange then red near a limit (adjustable thresholds)

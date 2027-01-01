@@ -16,6 +16,8 @@ Item {
 
     property real sessionPercent: -1
     property real weeklyPercent: -1
+    property real sessionElapsed: -1
+    property real weeklyElapsed: -1
     property UsageColors colors
     property bool showLabels: true
     property bool vertical: false
@@ -42,8 +44,10 @@ Item {
             RowLayout {
                 required property int index
                 readonly property var modelData: index === 0
-                    ? { label: i18nc("@label short for 5-hour session, keep very short", "5h"), value: design.sessionPercent }
-                    : { label: i18nc("@label short for 7-day week, keep very short", "7d"), value: design.weeklyPercent }
+                    ? { label: i18nc("@label short for 5-hour session, keep very short", "5h"), value: design.sessionPercent,
+                        elapsed: design.sessionElapsed }
+                    : { label: i18nc("@label short for 7-day week, keep very short", "7d"), value: design.weeklyPercent,
+                        elapsed: design.weeklyElapsed }
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 spacing: Kirigami.Units.smallSpacing
@@ -62,6 +66,8 @@ Item {
                     value: parent.modelData.value
                     fillColor: design.colors.colorFor(parent.modelData.value)
                     trackColor: design.colors.trackColor
+                    elapsed: parent.modelData.elapsed
+                    tickColor: design.colors.textColor
                 }
 
                 Text {

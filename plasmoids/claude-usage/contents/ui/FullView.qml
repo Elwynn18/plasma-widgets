@@ -95,6 +95,7 @@ ColumnLayout {
         Layout.fillWidth: true
         title: i18nc("@label", "Session (5 hours)")
         percent: main.sessionPercent
+        elapsed: main.sessionElapsed
         subtitle: main.session ? main.resetText(main.session.resetsAt)
                                : (main.usage ? i18n("No session in progress") : "")
         colors: usageColors
@@ -104,6 +105,7 @@ ColumnLayout {
         Layout.fillWidth: true
         title: i18nc("@label", "Week")
         percent: main.weeklyPercent
+        elapsed: main.weeklyElapsed
         subtitle: main.weekly ? main.resetText(main.weekly.resetsAt) : ""
         colors: usageColors
     }
@@ -121,6 +123,7 @@ ColumnLayout {
             small: true
             title: i18nc("@label weekly limit for a given model, %1 is the model name", "Week · %1", modelData.name)
             percent: modelData.percent
+            elapsed: main.elapsedPercent(modelData, main.weekDuration)
             colors: usageColors
         }
     }

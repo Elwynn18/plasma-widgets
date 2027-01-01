@@ -15,6 +15,7 @@ ColumnLayout {
 
     property string title
     property real percent: -1
+    property real elapsed: -1       // share of the time window already passed, see Bar
     property string subtitle
     property UsageColors colors
     property bool small: false
@@ -49,6 +50,8 @@ ColumnLayout {
         value: meter.percent
         fillColor: meter.colors.colorFor(meter.percent)
         trackColor: meter.colors.trackColor
+        elapsed: meter.elapsed
+        tickColor: meter.colors.textColor
     }
 
     PlasmaComponents.Label {

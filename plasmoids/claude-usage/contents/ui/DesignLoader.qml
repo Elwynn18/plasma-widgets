@@ -13,6 +13,8 @@ Loader {
     property string design: "rings"
     property real sessionPercent: -1
     property real weeklyPercent: -1
+    property real sessionElapsed: -1
+    property real weeklyElapsed: -1
     property UsageColors colors
     property bool showLabels: true
     property bool vertical: false
@@ -48,6 +50,11 @@ Loader {
     onLoaded: {
         item.sessionPercent = Qt.binding(() => loader.sessionPercent)
         item.weeklyPercent = Qt.binding(() => loader.weeklyPercent)
+        // Only the designs with bars show the elapsed time
+        if ("sessionElapsed" in item) {
+            item.sessionElapsed = Qt.binding(() => loader.sessionElapsed)
+            item.weeklyElapsed = Qt.binding(() => loader.weeklyElapsed)
+        }
         item.colors = Qt.binding(() => loader.colors)
         item.showLabels = Qt.binding(() => loader.showLabels)
         item.vertical = Qt.binding(() => loader.vertical)

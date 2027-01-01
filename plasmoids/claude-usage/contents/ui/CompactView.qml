@@ -47,6 +47,8 @@ MouseArea {
         design: Plasmoid.configuration.design
         sessionPercent: main.sessionPercent
         weeklyPercent: main.weeklyPercent
+        sessionElapsed: main.sessionElapsed
+        weeklyElapsed: main.weeklyElapsed
         colors: usageColors
         showLabels: Plasmoid.configuration.showLabels
         vertical: compact.vertical

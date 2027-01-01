@@ -17,6 +17,8 @@ It shows the same numbers as the `/usage` command of Claude Code and the
 - Four panel designs, chosen with a live preview in the settings:
   **Rings** (week outside, session inside), **Twin rings**, **Bars** and **Text**
 - Works in horizontal and vertical panels, and on the desktop
+- A tick on each bar (**Bars** design and details) shows how much of the time window has passed:
+  a bar beyond its tick means you are using the limit faster than it renews
 - Click for details: reset times, model-specific weekly limits, usage split by app
 - Colors: terracotta, theme accent, green or any custom color;
   optionally turns orange then red when getting close to a limit (thresholds adjustable)

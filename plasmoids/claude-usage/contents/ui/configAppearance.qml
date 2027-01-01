@@ -37,6 +37,8 @@ KCM.SimpleKCM {
     // Sample values for the previews: the week is past the default warning level
     readonly property real sampleSession: 42
     readonly property real sampleWeekly: 76
+    readonly property real sampleSessionElapsed: 60
+    readonly property real sampleWeeklyElapsed: 50
 
     UsageColors {
         id: previewColors
@@ -111,6 +113,8 @@ KCM.SimpleKCM {
                                 design: card.modelData.id
                                 sessionPercent: page.sampleSession
                                 weeklyPercent: page.sampleWeekly
+                                sessionElapsed: page.sampleSessionElapsed
+                                weeklyElapsed: page.sampleWeeklyElapsed
                                 colors: previewColors
                                 showLabels: labelsBox.checked
                             }
